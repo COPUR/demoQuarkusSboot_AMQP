@@ -1,0 +1,37 @@
+version: "3.9"
+
+services:
+  game:
+    image: game
+    ports:
+      - "9090:9090"
+    networks:
+      - cinet
+    environment:
+      - DB_HOST=db
+    depends_on:
+      - db
+  mongodb:
+    image: mongo
+    ports:
+      - "27017:27017"
+
+  postgres:
+    image: postgres
+    ports:
+      - "5432:5432"
+    environment:
+      POSTGRES_HOST_AUTH_METHOD: trust
+
+  elasticsearch:
+    image: elasticsearch:8.1.0
+    ports:
+      - "9200:9200"
+      - "9300:9300"
+    environment:
+      discovery.type: single-node
+
+
+networks:
+  cinet:
+    driver: bridge
